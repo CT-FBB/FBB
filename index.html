@@ -1,186 +1,1032 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ยินดีต้อนรับ | Main Menu</title>
+    <title>FBB Hub — ศูนย์รวมแดชบอร์ดโครงข่าย | CT-FBB</title>
 
-    <!-- นำเข้า Tailwind CSS สำหรับจัดหน้าตาและ Responsive -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- นำเข้าฟอนต์ภาษาไทย Prompt จาก Google Fonts -->
+    <!-- ฟอนต์ภาษาไทยสไตล์สะอาดคมกริบ (Noto Sans Thai + Prompt) ผสาน SF Pro ของ macOS/iOS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- ตั้งค่า Tailwind เพิ่มเติมสำหรับฟอนต์ -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Prompt', 'sans-serif'],
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Noto Sans Thai"', '"Prompt"', 'sans-serif'],
                     },
+                    colors: {
+                        apple: {
+                            bg: '#ffffff',
+                            gray: '#f5f5f7',
+                            dark: '#1d1d1f',
+                            muted: '#6e6e73',
+                            blue: '#0071e3',
+                            blueHover: '#0077ed',
+                            link: '#0066cc',
+                            orange: '#bf4800',
+                            border: '#d2d2d7'
+                        }
+                    }
                 }
             }
         }
     </script>
+
+    <style>
+        :root {
+            --apple-ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+            --apple-spring: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1d1d1f;
+            font-feature-settings: "kern" 1;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Apple Glass Sticky Navbar */
+        .apple-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+
+        /* Apple Colorful Hero Gradient Canvas */
+        .hero-vivid-canvas {
+            background:
+                radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.95) 0%, transparent 42%),
+                radial-gradient(circle at 86% 18%, rgba(244, 63, 94, 0.88) 0%, transparent 45%),
+                radial-gradient(circle at 52% 85%, rgba(139, 92, 246, 0.92) 0%, transparent 50%),
+                radial-gradient(circle at 82% 82%, rgba(251, 146, 60, 0.9) 0%, transparent 44%),
+                radial-gradient(circle at 20% 82%, rgba(16, 185, 129, 0.85) 0%, transparent 46%),
+                linear-gradient(135deg, #090d1f 0%, #17153b 50%, #0f172a 100%);
+            background-size: 130% 130%;
+            animation: appleAuraShift 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes appleAuraShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 35%; }
+            100% { background-position: 40% 100%; }
+        }
+
+        /* Gradient Text (Apple Intelligence / M-Series style) */
+        .apple-rainbow-text {
+            background: linear-gradient(90deg, #0071e3 0%, #6e56cf 32%, #e11d48 66%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Card Hover Motion */
+        .apple-card {
+            transition: transform 0.45s var(--apple-spring), box-shadow 0.45s var(--apple-spring);
+        }
+        .apple-card:hover {
+            transform: scale(1.018) translateY(-4px);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.14);
+        }
+
+        /* Feature Gallery Card (Apple "Get to know Mac" tall cards) */
+        .feature-gallery-card {
+            transition: transform 0.5s var(--apple-spring), box-shadow 0.5s var(--apple-spring);
+        }
+        .feature-gallery-card:hover {
+            transform: scale(1.022);
+            box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Hide Scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Smooth Entrance Animation (visible immediately, subtle motion on hover) */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: transform 0.5s var(--apple-spring), box-shadow 0.5s var(--apple-spring);
+        }
+
+        /* Modal Backdrop */
+        .modal-glass {
+            background: rgba(29, 29, 31, 0.52);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        /* Floating micro animation for artwork */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-slow {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+    </style>
 </head>
-<body class="bg-[#f7f9fc] text-slate-900 font-sans antialiased min-h-screen flex items-center justify-center p-6 sm:p-10">
+<body class="bg-white text-[#1d1d1f] selection:bg-[#0071e3] selection:text-white">
 
-    <!-- คอนเทนเนอร์หลัก จัดกึ่งกลางหน้าจอ -->
-    <main class="w-full max-w-4xl mx-auto">
+    <!-- ========================================================= -->
+    <!-- 1. APPLE GLOBAL TOP NAVIGATION (Sticky Frosted Glass)     -->
+    <!-- ========================================================= -->
+    <header class="apple-nav sticky top-0 z-50 border-b border-black/[0.06]">
+        <div class="max-w-[1024px] mx-auto px-5 h-11 flex items-center justify-between text-[12px] text-[#1d1d1f]/80">
+            <!-- Brand Logo -->
+            <a href="#top" class="flex items-center gap-2 font-semibold text-[#1d1d1f] tracking-tight hover:opacity-75 transition-opacity">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-gradient-to-br from-[#0071e3] via-[#7c3aed] to-[#f43f5e] text-white text-[10px] font-bold shadow-sm">F</span>
+                <span>FBB Hub</span>
+            </a>
 
-        <!-- 1. ส่วนหัว (Header Section) -->
-        <header class="text-center mb-10 sm:mb-14">
-            <h1 class="text-3xl sm:text-5xl font-bold text-[#0f172a] tracking-tight mb-3 sm:mb-4">
-                ยินดีต้อนรับ
+            <!-- Center Nav Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-7 font-normal">
+                <a href="https://ct-fbb.github.io/FBE-Dashboard/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-[#0071e3] transition-colors">PMS-Monitor</a>
+                <a href="https://ct-fbb.github.io/BCPE/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0071e3] transition-colors">BCPE</a>
+                <a href="https://ct-fbb.github.io/Battery/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0071e3] transition-colors">Battery</a>
+                <a href="https://fbb-oltlocation.dtacnetwork.co.th/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0071e3] transition-colors">OLT Location</a>
+                <a href="https://ct-fbb.github.io/topology/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0071e3] transition-colors">Topology</a>
+            </nav>
+
+            <!-- Right Anchor Links -->
+            <div class="flex items-center gap-4">
+                <a href="#lineup" class="hover:text-[#0071e3] transition-colors">ตระกูลแดชบอร์ด</a>
+                <a href="#highlights" class="hidden sm:inline hover:text-[#0071e3] transition-colors">เจาะลึก</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 2. APPLE CHAPTER ICON BAR (แถบไอคอน 5 แดชบอร์ดด้านบน)      -->
+    <!-- ========================================================= -->
+    <div id="top" class="bg-[#fbfbfd] border-b border-black/[0.05]">
+        <div class="max-w-[980px] mx-auto px-4 py-4 overflow-x-auto no-scrollbar">
+            <div class="flex items-start justify-start sm:justify-center gap-7 sm:gap-11 min-w-max">
+
+                <!-- Chapter 1: PMS-Monitor -->
+                <a href="https://ct-fbb.github.io/FBE-Dashboard/index.html" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col items-center gap-1.5 text-center w-24">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0ea5e9] via-[#2563eb] to-[#4f46e5] text-white flex items-center justify-center shadow-md shadow-blue-500/20 group-hover:scale-110 transition-transform duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <span class="text-[12px] font-medium text-[#1d1d1f] group-hover:text-[#0071e3] leading-tight mt-0.5">PMS-Monitor</span>
+                    <span class="text-[10px] font-semibold text-[#bf4800]">21 Tabs</span>
+                </a>
+
+                <!-- Chapter 2: BCPE -->
+                <a href="https://ct-fbb.github.io/BCPE/" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col items-center gap-1.5 text-center w-24">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#fb7185] via-[#ec4899] to-[#f97316] text-white flex items-center justify-center shadow-md shadow-pink-500/20 group-hover:scale-110 transition-transform duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6.01 18H6"/><path d="M10.01 18H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg>
+                    </div>
+                    <span class="text-[12px] font-medium text-[#1d1d1f] group-hover:text-[#0071e3] leading-tight mt-0.5">BCPE &amp; ONU</span>
+                    <span class="text-[10px] font-semibold text-[#bf4800]">อัปเดต</span>
+                </a>
+
+                <!-- Chapter 3: Battery -->
+                <a href="https://ct-fbb.github.io/Battery/" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col items-center gap-1.5 text-center w-24">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#10b981] via-[#14b8a6] to-[#06b6d4] text-white flex items-center justify-center shadow-md shadow-emerald-500/20 group-hover:scale-110 transition-transform duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
+                    </div>
+                    <span class="text-[12px] font-medium text-[#1d1d1f] group-hover:text-[#0071e3] leading-tight mt-0.5">OLT Battery</span>
+                    <span class="text-[10px] font-medium text-[#6e6e73]">Power</span>
+                </a>
+
+                <!-- Chapter 4: OLT Location -->
+                <a href="https://fbb-oltlocation.dtacnetwork.co.th/" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col items-center gap-1.5 text-center w-24">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#38bdf8] via-[#0284c7] to-[#6366f1] text-white flex items-center justify-center shadow-md shadow-sky-500/20 group-hover:scale-110 transition-transform duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <span class="text-[12px] font-medium text-[#1d1d1f] group-hover:text-[#0071e3] leading-tight mt-0.5">OLT Location</span>
+                    <span class="text-[10px] font-medium text-[#6e6e73]">Map</span>
+                </a>
+
+                <!-- Chapter 5: Topology -->
+                <a href="https://ct-fbb.github.io/topology/" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col items-center gap-1.5 text-center w-24">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8b5cf6] via-[#a855f7] to-[#ec4899] text-white flex items-center justify-center shadow-md shadow-purple-500/20 group-hover:scale-110 transition-transform duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+                    </div>
+                    <span class="text-[12px] font-medium text-[#1d1d1f] group-hover:text-[#0071e3] leading-tight mt-0.5">Topology</span>
+                    <span class="text-[10px] font-semibold text-[#bf4800]">ใหม่</span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 3. APPLE RIBBON BANNER                                    -->
+    <!-- ========================================================= -->
+    <div class="bg-[#f5f5f7] py-3 px-4 text-center text-[13px] text-[#1d1d1f]">
+        <span>เข้าถึงแดชบอร์ดโครงข่าย True FBB ทั้ง 5 ระบบหลักได้ทันทีจากที่เดียว</span>
+        <a href="#lineup" class="text-[#0066cc] hover:underline font-medium ml-1.5">ดูทั้งหมด ›</a>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 4. APPLE MAC HERO SECTION (Typography + Vivid Stage)      -->
+    <!-- ========================================================= -->
+    <section class="max-w-[1260px] mx-auto px-6 sm:px-10 pt-12 sm:pt-16 pb-16 sm:pb-24">
+        <!-- Apple-style Split Headline -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+            <h1 class="text-[52px] sm:text-[72px] lg:text-[84px] font-bold tracking-[-0.04em] leading-[1.02] text-[#1d1d1f]">
+                FBB <span class="apple-rainbow-text">Hub</span>
             </h1>
-            <p class="text-base sm:text-lg text-[#64748b] font-normal">
-                กรุณาเลือกแดชบอร์ดที่คุณต้องการเข้าชม
+            <p class="text-[22px] sm:text-[26px] lg:text-[28px] font-semibold tracking-[-0.02em] leading-[1.25] text-[#1d1d1f] md:text-right max-w-md">
+                ทุกโครงข่าย ทุกมิติ.<br>
+                <span class="text-[#6e6e73]">รวมพลังแดชบอร์ดไว้ในหน้าเดียว.</span>
             </p>
-        </header>
+        </div>
 
-        <!-- 2. ส่วนเมนูการ์ด (Menu Cards Grid) -->
-        <!-- บนมือถือแสดง 1 คอลัมน์ (grid-cols-1) บนหน้าจอตั้งแต่ md ขึ้นไปแสดง 2 คอลัมน์ (md:grid-cols-2) -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Apple Rounded-3xl Colorful Hero Showcase Banner -->
+        <div class="hero-vivid-canvas relative rounded-[28px] sm:rounded-[36px] overflow-hidden p-8 sm:p-14 lg:p-16 text-white shadow-[0_30px_80px_-20px_rgba(15,23,42,0.38)]">
+            <!-- Subtle Grid Overlay -->
+            <div class="absolute inset-0 opacity-[0.09]" style="background-image: radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px); background-size: 28px 28px;"></div>
 
-            <!-- ========================================================= -->
-            <!-- การ์ดที่ 1: FBE PMS-Monitor -->
-            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
-            <!-- ========================================================= -->
-            <a href="https://ct-fbb.github.io/FBE-Dashboard/index.html"
-               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
-                <!-- กล่องไอคอนด้านซ้าย -->
-                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
-                    <!-- ไอคอน Activity / Monitor -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                    </svg>
-                </div>
-                <!-- ข้อความด้านขวา -->
-                <div class="flex flex-col">
-                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
-                        FBE PMS-Monitor
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[12px] font-medium tracking-wide mb-6">
+                        <span class="w-2 h-2 rounded-full bg-[#34d399] animate-pulse"></span>
+                        <span>CT-FBB EXECUTIVE COMMAND PORTAL</span>
+                    </div>
+
+                    <h2 class="text-[32px] sm:text-[46px] lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.12] mb-5">
+                        วิเคราะห์โครงข่ายได้ไวขึ้น<br>
+                        ชัดเจนทุกจุด ทั่วประเทศ.
                     </h2>
-                    <p class="text-sm sm:text-base text-[#64748b] font-light">
-                        แดชบอร์ด OLT, อุณหภูมิ, Uplink, XGS-PON และ Traffic
-                    </p>
-                </div>
-            </a>
 
-            <!-- ========================================================= -->
-            <!-- การ์ดที่ 2: BCPE & ONU Model -->
-            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
-            <!-- ========================================================= -->
-            <a href="https://ct-fbb.github.io/BCPE/"
-               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
-                <!-- กล่องไอคอนด้านซ้าย -->
-                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
-                    <!-- ไอคอน Router / CPE -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect width="20" height="8" x="2" y="14" rx="2"/>
-                        <path d="M6.01 18H6"/>
-                        <path d="M10.01 18H10"/>
-                        <path d="M15 10v4"/>
-                        <path d="M17.84 7.17a4 4 0 0 0-5.66 0"/>
-                        <path d="M20.66 4.34a8 8 0 0 0-11.31 0"/>
-                    </svg>
+                    <p class="text-[16px] sm:text-[18px] text-white/85 font-normal leading-relaxed max-w-xl mb-8">
+                        เชื่อมต่อตรงสู่ PMS-Monitor, BCPE, OLT Battery, OLT Location Map และ Network Topology แบบ 2-Plane ด้วยประสบการณ์ที่ลื่นไหลทั้งบน Mac, iPad และ iPhone
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="https://ct-fbb.github.io/FBE-Dashboard/index.html" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 bg-white text-[#1d1d1f] hover:bg-white/90 font-semibold text-[15px] px-6 py-3 rounded-full shadow-lg transition-all duration-200 hover:scale-[1.03]">
+                            <span>เปิด FBE PMS-Monitor</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                        <a href="#lineup"
+                           class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-medium text-[15px] px-6 py-3 rounded-full transition-all duration-200">
+                            <span>เลือกแดชบอร์ดทั้งหมด</span>
+                        </a>
+                    </div>
                 </div>
-                <!-- ข้อความด้านขวา -->
-                <div class="flex flex-col">
-                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
-                        BCPE &amp; ONU Model
+
+                <!-- Right Floating Colorful Quick-Dock Preview -->
+                <div class="lg:col-span-5">
+                    <div class="float-slow bg-white/12 backdrop-blur-2xl border border-white/25 rounded-[24px] p-5 sm:p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#febc2e]"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+                            </div>
+                            <span class="text-[11px] font-medium text-white/75 tracking-wider uppercase">5 Live Dashboards</span>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <a href="https://ct-fbb.github.io/FBE-Dashboard/index.html" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-3 rounded-2xl bg-white/12 hover:bg-white/22 transition-colors border border-white/10">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#38bdf8] to-[#2563eb] flex items-center justify-center text-white text-xs font-bold">01</span>
+                                    <div>
+                                        <div class="text-[14px] font-semibold leading-tight">FBE PMS-Monitor</div>
+                                        <div class="text-[11px] text-white/70">OLT Temp • XGS • Uplink • Traffic</div>
+                                    </div>
+                                </div>
+                                <span class="text-white/80 text-sm">↗</span>
+                            </a>
+
+                            <a href="https://ct-fbb.github.io/BCPE/" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-3 rounded-2xl bg-white/12 hover:bg-white/22 transition-colors border border-white/10">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#fb7185] to-[#f97316] flex items-center justify-center text-white text-xs font-bold">02</span>
+                                    <div>
+                                        <div class="text-[14px] font-semibold leading-tight">BCPE &amp; ONU Model</div>
+                                        <div class="text-[11px] text-white/70">CPE Fleet • Optical • Swap Trend</div>
+                                    </div>
+                                </div>
+                                <span class="text-white/80 text-sm">↗</span>
+                            </a>
+
+                            <a href="https://ct-fbb.github.io/Battery/" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-3 rounded-2xl bg-white/12 hover:bg-white/22 transition-colors border border-white/10">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#34d399] to-[#0d9488] flex items-center justify-center text-white text-xs font-bold">03</span>
+                                    <div>
+                                        <div class="text-[14px] font-semibold leading-tight">OLT Battery Monitor</div>
+                                        <div class="text-[11px] text-white/70">Rectifier • Grading • Holding Time</div>
+                                    </div>
+                                </div>
+                                <span class="text-white/80 text-sm">↗</span>
+                            </a>
+
+                            <a href="https://fbb-oltlocation.dtacnetwork.co.th/" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-3 rounded-2xl bg-white/12 hover:bg-white/22 transition-colors border border-white/10">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#38bdf8] to-[#6366f1] flex items-center justify-center text-white text-xs font-bold">04</span>
+                                    <div>
+                                        <div class="text-[14px] font-semibold leading-tight">OLT Location Map</div>
+                                        <div class="text-[11px] text-white/70">Nationwide GPS • Ports • Sites</div>
+                                    </div>
+                                </div>
+                                <span class="text-white/80 text-sm">↗</span>
+                            </a>
+
+                            <a href="https://ct-fbb.github.io/topology/" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-3 rounded-2xl bg-white/12 hover:bg-white/22 transition-colors border border-white/10">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#a855f7] to-[#ec4899] flex items-center justify-center text-white text-xs font-bold">05</span>
+                                    <div>
+                                        <div class="text-[14px] font-semibold leading-tight">Network Topology</div>
+                                        <div class="text-[11px] text-white/70">2-Plane Architecture • Nationwide</div>
+                                    </div>
+                                </div>
+                                <span class="text-white/80 text-sm">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. "ดูข้อมูลแดชบอร์ดตระกูลนี้" (Apple Lineup + Filter)      -->
+    <!-- ========================================================= -->
+    <section id="lineup" class="bg-[#f5f5f7] py-20 sm:py-28">
+        <div class="max-w-[1260px] mx-auto px-6 sm:px-10">
+
+            <!-- Section Header + Apple Segmented Filter Pills -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <h2 class="text-[36px] sm:text-[48px] lg:text-[56px] font-bold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f]">
+                        ดูข้อมูลแดชบอร์ดตระกูลนี้.
                     </h2>
-                    <p class="text-sm sm:text-base text-[#64748b] font-light">
-                        ติดตามรุ่นอุปกรณ์ CPE/ONU, Optical และสถิติ Swap
-                    </p>
                 </div>
-            </a>
 
-            <!-- ========================================================= -->
-            <!-- การ์ดที่ 3: OLT Battery Monitor -->
-            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
-            <!-- ========================================================= -->
-            <a href="https://ct-fbb.github.io/Battery/"
-               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
-                <!-- กล่องไอคอนด้านซ้าย -->
-                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
-                    <!-- ไอคอน Battery Charging -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/>
-                        <path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/>
-                        <path d="m11 7-3 5h4l-3 5"/>
-                        <line x1="22" x2="22" y1="11" y2="13"/>
-                    </svg>
+                <!-- Apple Segmented Pill Selector -->
+                <div class="inline-flex flex-wrap items-center gap-1.5 bg-[#e8e8ed] p-1.5 rounded-full self-start lg:self-auto" role="tablist">
+                    <button onclick="filterLineup('all', this)" class="filter-pill bg-[#1d1d1f] text-white text-[14px] font-medium px-5 py-2 rounded-full transition-all duration-300">
+                        ทั้งหมด (5)
+                    </button>
+                    <button onclick="filterLineup('olt', this)" class="filter-pill text-[#1d1d1f] hover:text-black text-[14px] font-medium px-5 py-2 rounded-full transition-all duration-300">
+                        OLT &amp; Core
+                    </button>
+                    <button onclick="filterLineup('cpe-power', this)" class="filter-pill text-[#1d1d1f] hover:text-black text-[14px] font-medium px-5 py-2 rounded-full transition-all duration-300">
+                        CPE &amp; Power
+                    </button>
+                    <button onclick="filterLineup('map-topo', this)" class="filter-pill text-[#1d1d1f] hover:text-black text-[14px] font-medium px-5 py-2 rounded-full transition-all duration-300">
+                        Map &amp; Topology
+                    </button>
                 </div>
-                <!-- ข้อความด้านขวา -->
-                <div class="flex flex-col">
-                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
-                        OLT Battery Monitor
-                    </h2>
-                    <p class="text-sm sm:text-base text-[#64748b] font-light">
-                        ตรวจสอบสถานะแบตเตอรี่ Rectifier และ Holding Time
-                    </p>
-                </div>
-            </a>
+            </div>
 
-            <!-- ========================================================= -->
-            <!-- การ์ดที่ 4: OLT Location Map -->
-            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
-            <!-- ========================================================= -->
-            <a href="https://fbb-oltlocation.dtacnetwork.co.th/"
-               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
-                <!-- กล่องไอคอนด้านซ้าย -->
-                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
-                    <!-- ไอคอน Map Pin -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                        <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                </div>
-                <!-- ข้อความด้านขวา -->
-                <div class="flex flex-col">
-                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
-                        OLT Location Map
-                    </h2>
-                    <p class="text-sm sm:text-base text-[#64748b] font-light">
-                        แผนที่พิกัดตู้ OLT และข้อมูลพอร์ตทั่วประเทศ
-                    </p>
-                </div>
-            </a>
+            <!-- Colorful Apple Product Cards Grid -->
+            <div id="lineupGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
 
-            <!-- ========================================================= -->
-            <!-- การ์ดที่ 5: Network Topology (2-Plane) -->
-            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
-            <!-- ========================================================= -->
-            <a href="https://ct-fbb.github.io/topology/"
-               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
-                <!-- กล่องไอคอนด้านซ้าย -->
-                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
-                    <!-- ไอคอน Network / Topology -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="16" y="16" width="6" height="6" rx="1"/>
-                        <rect x="2" y="16" width="6" height="6" rx="1"/>
-                        <rect x="9" y="2" width="6" height="6" rx="1"/>
-                        <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
-                        <path d="M12 12V8"/>
-                    </svg>
+                <!-- ========================================= -->
+                <!-- CARD 1: FBE PMS-Monitor                   -->
+                <!-- ========================================= -->
+                <article data-category="olt" class="lineup-card apple-card reveal bg-white rounded-[28px] overflow-hidden flex flex-col border border-black/[0.04] shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+                    <!-- Colorful Apple-style Studio Artwork Stage -->
+                    <a href="https://ct-fbb.github.io/FBE-Dashboard/index.html" target="_blank" rel="noopener noreferrer"
+                       class="relative h-56 p-6 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0284c7] via-[#2563eb] to-[#4f46e5]">
+                        <div class="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[#38bdf8]/40 blur-2xl"></div>
+                        <div class="absolute -bottom-10 -left-10 w-44 h-44 rounded-full bg-[#818cf8]/40 blur-2xl"></div>
+                        <!-- Stylized Mini Dashboard Graphic -->
+                        <div class="relative z-10 w-full max-w-[260px] bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-4 text-white shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-semibold tracking-wider uppercase text-white/90">⚡ FBE-PMS-Monitor</span>
+                                <span class="px-2 py-0.5 text-[10px] rounded-full bg-[#34d399]/30 border border-[#34d399]/50 text-emerald-100">21 Tabs</span>
+                            </div>
+                            <div class="flex items-end gap-2 h-16 mb-2.5">
+                                <div class="flex-1 bg-white/30 rounded-t-md h-[48%]"></div>
+                                <div class="flex-1 bg-cyan-300/80 rounded-t-md h-[76%]"></div>
+                                <div class="flex-1 bg-white/50 rounded-t-md h-[62%]"></div>
+                                <div class="flex-1 bg-amber-300/90 rounded-t-md h-[92%]"></div>
+                                <div class="flex-1 bg-emerald-300/85 rounded-t-md h-[84%]"></div>
+                                <div class="flex-1 bg-pink-300/85 rounded-t-md h-[68%]"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-white/80">
+                                <span>Temp • XGS</span>
+                                <span>Uplink • SFP</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Product Body -->
+                    <div class="p-7 flex flex-col flex-grow text-center">
+                        <!-- Apple-style Color Swatch Dots -->
+                        <div class="flex items-center justify-center gap-2 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-[#0284c7] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#4f46e5] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#06b6d4] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#1d1d1f] ring-1 ring-black/10"></span>
+                        </div>
+
+                        <span class="text-[12px] font-semibold text-[#bf4800] mb-1">ศูนย์รวมหลัก • 21 หน้า</span>
+                        <h3 class="text-[24px] font-bold tracking-[-0.02em] text-[#1d1d1f] mb-2">FBE PMS-Monitor</h3>
+                        <p class="text-[14px] text-[#6e6e73] leading-relaxed mb-6 flex-grow">
+                            แดชบอร์ดมอนิเตอร์โครงข่าย OLT ครบทุกมิติ ทั้งอุณหภูมิ, XGS-PON, Card Mismatch, Uplink, Traffic และ PON SFP Audit
+                        </p>
+
+                        <!-- Apple CTA Buttons -->
+                        <div class="flex items-center justify-center gap-4 mb-6">
+                            <a href="https://ct-fbb.github.io/FBE-Dashboard/index.html" target="_blank" rel="noopener noreferrer"
+                               class="bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium px-5 py-2 rounded-full transition-colors">
+                                เปิดใช้งาน
+                            </a>
+                            <button onclick="openDetailModal(0)" class="text-[#0066cc] hover:underline text-[14px] font-medium">
+                                ดูรายละเอียด ›
+                            </button>
+                        </div>
+
+                        <!-- Mini Spec Bar -->
+                        <div class="pt-5 border-t border-[#d2d2d7]/70 grid grid-cols-2 gap-3 text-left">
+                            <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                <div class="text-[10px] text-[#6e6e73]">ครอบคลุม</div>
+                                <div class="text-[13px] font-semibold text-[#1d1d1f]">21 Dashboard Tabs</div>
+                            </div>
+                            <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                <div class="text-[10px] text-[#6e6e73]">โดเมน</div>
+                                <div class="text-[13px] font-semibold text-[#1d1d1f]">OLT / Uplink / XGS</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================= -->
+                <!-- CARD 2: BCPE & ONU Model                  -->
+                <!-- ========================================= -->
+                <article data-category="cpe-power" class="lineup-card apple-card reveal bg-white rounded-[28px] overflow-hidden flex flex-col border border-black/[0.04] shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+                    <!-- Colorful Apple iMac-style Coral/Rose/Orange Artwork -->
+                    <a href="https://ct-fbb.github.io/BCPE/" target="_blank" rel="noopener noreferrer"
+                       class="relative h-56 p-6 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#f43f5e] via-[#ec4899] to-[#f97316]">
+                        <div class="absolute -top-12 -left-8 w-44 h-44 rounded-full bg-[#fde047]/35 blur-2xl"></div>
+                        <div class="absolute -bottom-10 -right-8 w-44 h-44 rounded-full bg-[#fb7185]/45 blur-2xl"></div>
+                        <!-- Stylized CPE / Wi-Fi Graphic -->
+                        <div class="relative z-10 w-full max-w-[260px] bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-4 text-white shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-semibold tracking-wider uppercase text-white/90">📡 BCPE Analytics</span>
+                                <span class="px-2 py-0.5 text-[10px] rounded-full bg-white/25 text-white">ACS Fleet</span>
+                            </div>
+                            <div class="flex items-center gap-4 my-2">
+                                <div class="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6.01 18H6"/><path d="M10.01 18H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg>
+                                </div>
+                                <div class="flex-1 space-y-1.5">
+                                    <div class="h-2.5 rounded-full bg-white/85 w-[88%]"></div>
+                                    <div class="h-2 rounded-full bg-amber-200/80 w-[68%]"></div>
+                                    <div class="h-2 rounded-full bg-white/45 w-[52%]"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-white/85 mt-3">
+                                <span>ONU Model &amp; Swap</span>
+                                <span>Optical Rx/Tx</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="p-7 flex flex-col flex-grow text-center">
+                        <div class="flex items-center justify-center gap-2 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-[#f43f5e] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#f97316] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#ec4899] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#fbbf24] ring-1 ring-black/10"></span>
+                        </div>
+
+                        <span class="text-[12px] font-semibold text-[#bf4800] mb-1">Broadband CPE</span>
+                        <h3 class="text-[24px] font-bold tracking-[-0.02em] text-[#1d1d1f] mb-2">BCPE &amp; ONU Model</h3>
+                        <p class="text-[14px] text-[#6e6e73] leading-relaxed mb-6 flex-grow">
+                            วิเคราะห์อุปกรณ์ปลายทางลูกค้า ครบทุกรุ่น CPE/ONU, อัตราการ Swap เปลี่ยนรุ่น, ค่า Optical และแนวโน้ม FTTH/FTTB
+                        </p>
+
+                        <div class="flex items-center justify-center gap-4 mb-6">
+                            <a href="https://ct-fbb.github.io/BCPE/" target="_blank" rel="noopener noreferrer"
+                               class="bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium px-5 py-2 rounded-full transition-colors">
+                                เปิดใช้งาน
+                            </a>
+                            <button onclick="openDetailModal(1)" class="text-[#0066cc] hover:underline text-[14px] font-medium">
+                                ดูรายละเอียด ›
+                            </button>
+                        </div>
+
+                        <div class="pt-5 border-t border-[#d2d2d7]/70 grid grid-cols-2 gap-3 text-left">
+                            <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                <div class="text-[10px] text-[#6e6e73]">ข้อมูลหลัก</div>
+                                <div class="text-[13px] font-semibold text-[#1d1d1f]">ONU Swap &amp; Fleet</div>
+                            </div>
+                            <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                <div class="text-[10px] text-[#6e6e73]">คุณภาพสัญญาณ</div>
+                                <div class="text-[13px] font-semibold text-[#1d1d1f]">CPE Optical Rx</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================= -->
+                <!-- CARD 3: OLT Battery Monitor               -->
+                <!-- ========================================= -->
+                <article data-category="cpe-power" class="lineup-card apple-card reveal bg-white rounded-[28px] overflow-hidden flex flex-col border border-black/[0.04] shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+                    <!-- Colorful Apple Green/Emerald/Teal Energy Artwork -->
+                    <a href="https://ct-fbb.github.io/Battery/" target="_blank" rel="noopener noreferrer"
+                       class="relative h-56 p-6 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#059669] via-[#10b981] to-[#06b6d4]">
+                        <div class="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[#a7f3d0]/40 blur-2xl"></div>
+                        <div class="absolute -bottom-10 -left-10 w-44 h-44 rounded-full bg-[#22d3ee]/40 blur-2xl"></div>
+                        <!-- Stylized Battery Ring Card -->
+                        <div class="relative z-10 w-full max-w-[260px] bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-4 text-white shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-semibold tracking-wider uppercase text-white/90">🔋 OLT Power &amp; Batt</span>
+                                <span class="px-2 py-0.5 text-[10px] rounded-full bg-white/25 text-white">Holding Time</span>
+                            </div>
+                            <div class="flex items-center gap-4 my-1">
+                                <div class="relative w-14 h-14 flex-shrink-0">
+                                    <svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
+                                        <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3.5"/>
+                                        <circle cx="18" cy="18" r="15" fill="none" stroke="#bef264" stroke-width="3.5" stroke-dasharray="84 100" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="absolute inset-0 flex items-center justify-center text-[12px] font-bold">⚡</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-[15px] font-bold leading-tight">Battery Grading</div>
+                                    <div class="text-[11px] text-emerald-100">Huawei • ZTE • Fiberhome</div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="p-7 flex flex-col flex-grow text-center">
+                        <div class="flex items-center justify-center gap-2 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-[#10b981] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#14b8a6] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#84cc16] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#06b6d4] ring-1 ring-black/10"></span>
+                        </div>
+
+                        <span class="text-[12px] font-semibold text-[#059669] mb-1">Power &amp; Backup</span>
+                        <h3 class="text-[24px] font-bold tracking-[-0.02em] text-[#1d1d1f] mb-2">OLT Battery Monitor</h3>
+                        <p class="text-[14px] text-[#6e6e73] leading-relaxed mb-6 flex-grow">
+                            ติดตามสุขภาพแบตเตอรี่, การจัดเกรด (Grading), แรงดัน Rectifier และระยะเวลาสำรองไฟ (Holding Time) ของตู้ OLT
+                        </p>
+
+                        <div class="flex items-center justify-center gap-4 mb-6">
+                            <a href="https://ct-fbb.github.io/Battery/" target="_blank" rel="noopener noreferrer"
+                               class="bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium px-5 py-2 rounded-full transition-colors">
+                                เปิดใช้งาน
+                            </a>
+                            <button onclick="openDetailModal(2)" class="text-[#0066cc] hover:underline text-[14px] font-medium">
+                                ดูรายละเอียด ›
+                            </button>
+                        </div>
+
+                        <div class="pt-5 border-t border-[#d2d2d7]/70 grid grid-cols-2 gap-3 text-left">
+                            <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                <div class="text-[10px] text-[#6e6e73]">การประเมิน</div>
+                                <div class="text-[13px] font-semibold text-[#1d1d1f]">SoH &amp; Grading</div>
+                            </div>
+                            <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                <div class="text-[10px] text-[#6e6e73]">ระบบไฟฟ้า</div>
+                                <div class="text-[13px] font-semibold text-[#1d1d1f]">Rectifier / Backup</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================= -->
+                <!-- CARD 4: OLT Location Map                  -->
+                <!-- ========================================= -->
+                <article data-category="map-topo" class="lineup-card apple-card reveal bg-white rounded-[28px] overflow-hidden flex flex-col border border-black/[0.04] shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+                    <!-- Colorful Apple Maps Azure/Sky/Indigo Artwork -->
+                    <a href="https://fbb-oltlocation.dtacnetwork.co.th/" target="_blank" rel="noopener noreferrer"
+                       class="relative h-56 p-6 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0ea5e9] via-[#3b82f6] to-[#6366f1]">
+                        <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px); background-size: 26px 26px;"></div>
+                        <!-- Stylized Map Pin Glass Card -->
+                        <div class="relative z-10 w-full max-w-[260px] bg-white/18 backdrop-blur-xl border border-white/35 rounded-2xl p-4 text-white shadow-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-semibold tracking-wider uppercase text-white/95">📍 OLT Geo Map</span>
+                                <span class="px-2 py-0.5 text-[10px] rounded-full bg-white/25 text-white">77 Provinces</span>
+                            </div>
+                            <div class="flex items-center justify-center py-2 relative">
+                                <span class="w-12 h-12 rounded-full bg-white/20 animate-ping absolute"></span>
+                                <div class="relative w-12 h-12 rounded-full bg-white text-[#0284c7] flex items-center justify-center shadow-lg">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-white/90 mt-2">
+                                <span>GPS Coordinates</span>
+                                <span>Site &amp; Port Info</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="p-7 flex flex-col flex-grow text-center">
+                        <div class="flex items-center justify-center gap-2 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-[#38bdf8] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#3b82f6] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#6366f1] ring-1 ring-black/10"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#10b981] ring-1 ring-black/10"></span>
+                        </div>
+
+                        <span class="text-[12px] font-semibold text-[#0284c7] mb-1">Geospatial Intelligence</span>
+                        <h3 class="text-[24px] font-bold tracking-[-0.02em] text-[#1d1d1f] mb-2">OLT Location Map</h3>
+                        <p class="text-[14px] text-[#6e6e73] leading-relaxed mb-6 flex-grow">
+                            แผนที่พิกัดตู้ OLT ทั่วประเทศ ตรวจสอบตำแหน่งไซต์ พอร์ตว่าง รุ่นอุปกรณ์ และข้อมูลภูมิภาคแบบ Interactive
+                        </p>
+
+                        <div class="flex items-center justify-center gap-4 mb-6">
+                            <a href="https://fbb-oltlocation.dtacnetwork.co.th/" target="_blank" rel="noopener noreferrer"
+                               class="bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium px-5 py-2 rounded-full transition-colors">
+                                เปิดใช้งาน
+                            </a>
+                            <button onclick="openDetailModal(3)" class="text-[#0066cc] hover:underline text-[14px] font-medium">
+                                ดูรายละเอียด ›
+                            </button>
+                        </div>
+
+                        <div class="pt-5 border-t border-[#d2d2d7]/70 grid grid-cols-2 gap-3 text-left">
+                            <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                <div class="text-[10px] text-[#6e6e73]">พื้นที่</div>
+                                <div class="text-[13px] font-semibold text-[#1d1d1f]">ทั่วประเทศ 8 ภาค</div>
+                            </div>
+                            <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                <div class="text-[10px] text-[#6e6e73]">การสืบค้น</div>
+                                <div class="text-[13px] font-semibold text-[#1d1d1f]">GPS &amp; OLT Search</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ========================================= -->
+                <!-- CARD 5: Network Topology (2-Plane)        -->
+                <!-- ========================================= -->
+                <article data-category="map-topo olt" class="lineup-card apple-card reveal bg-white rounded-[28px] overflow-hidden flex flex-col border border-black/[0.04] shadow-[0_8px_30px_rgba(0,0,0,0.04)] md:col-span-2 lg:col-span-2">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 h-full">
+                        <!-- Left Vivid Purple/Magenta/Amber Artwork -->
+                        <a href="https://ct-fbb.github.io/topology/" target="_blank" rel="noopener noreferrer"
+                           class="lg:col-span-6 relative min-h-[224px] p-6 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#6d28d9] via-[#a855f7] to-[#ec4899]">
+                            <div class="absolute -top-12 -left-12 w-52 h-52 rounded-full bg-[#f59e0b]/35 blur-2xl"></div>
+                            <div class="absolute -bottom-12 -right-12 w-52 h-52 rounded-full bg-[#38bdf8]/35 blur-2xl"></div>
+                            <!-- Stylized 2-Plane Topology Diagram -->
+                            <div class="relative z-10 w-full max-w-[300px] bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-5 text-white shadow-xl">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-[11px] font-semibold tracking-wider uppercase text-white/95">🌐 2-Plane Topology</span>
+                                    <span class="px-2 py-0.5 text-[10px] rounded-full bg-amber-300/30 border border-amber-200/50 text-amber-100">NEW</span>
+                                </div>
+                                <svg viewBox="0 0 240 90" class="w-full h-20" fill="none">
+                                    <line x1="60" y1="22" x2="180" y2="22" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-dasharray="4 3"/>
+                                    <line x1="60" y1="22" x2="40" y2="68" stroke="#67e8f9" stroke-width="2"/>
+                                    <line x1="60" y1="22" x2="120" y2="68" stroke="#fde047" stroke-width="2"/>
+                                    <line x1="180" y1="22" x2="120" y2="68" stroke="#fde047" stroke-width="2"/>
+                                    <line x1="180" y1="22" x2="200" y2="68" stroke="#f9a8d4" stroke-width="2"/>
+                                    <rect x="34" y="10" width="52" height="24" rx="8" fill="rgba(255,255,255,0.92)"/>
+                                    <text x="60" y="26" text-anchor="middle" fill="#4c1d95" font-size="9" font-weight="700">PLANE A</text>
+                                    <rect x="154" y="10" width="52" height="24" rx="8" fill="rgba(255,255,255,0.92)"/>
+                                    <text x="180" y="26" text-anchor="middle" fill="#9d174d" font-size="9" font-weight="700">PLANE B</text>
+                                    <circle cx="40" cy="68" r="10" fill="#38bdf8" stroke="white" stroke-width="2"/>
+                                    <circle cx="120" cy="68" r="11" fill="#fbbf24" stroke="white" stroke-width="2"/>
+                                    <circle cx="200" cy="68" r="10" fill="#f472b6" stroke="white" stroke-width="2"/>
+                                </svg>
+                                <div class="flex justify-between text-[10px] text-white/85 mt-2">
+                                    <span>BRAS / Core Switch</span>
+                                    <span>OLT Uplink Paths</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Right Product Body -->
+                        <div class="lg:col-span-6 p-7 sm:p-8 flex flex-col justify-center text-center lg:text-left">
+                            <div class="flex items-center justify-center lg:justify-start gap-2 mb-3">
+                                <span class="w-3 h-3 rounded-full bg-[#7c3aed] ring-1 ring-black/10"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#ec4899] ring-1 ring-black/10"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#f59e0b] ring-1 ring-black/10"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#38bdf8] ring-1 ring-black/10"></span>
+                            </div>
+
+                            <span class="text-[12px] font-semibold text-[#bf4800] mb-1">ใหม่ • Nationwide 2-Plane</span>
+                            <h3 class="text-[26px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#1d1d1f] mb-2">Network Topology</h3>
+                            <p class="text-[14px] sm:text-[15px] text-[#6e6e73] leading-relaxed mb-6">
+                                แผนผังโครงข่าย True FBB ระดับประเทศแบบ 2-Plane แสดงความเชื่อมโยงระหว่าง Core, Aggregation และ OLT แยกกลุ่ม BMA และภูมิภาคอย่างชัดเจน
+                            </p>
+
+                            <div class="flex items-center justify-center lg:justify-start gap-4 mb-6">
+                                <a href="https://ct-fbb.github.io/topology/" target="_blank" rel="noopener noreferrer"
+                                   class="bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium px-6 py-2.5 rounded-full transition-colors">
+                                    เปิดใช้งาน
+                                </a>
+                                <button onclick="openDetailModal(4)" class="text-[#0066cc] hover:underline text-[14px] font-medium">
+                                    ดูรายละเอียด ›
+                                </button>
+                            </div>
+
+                            <div class="pt-5 border-t border-[#d2d2d7]/70 grid grid-cols-2 gap-3 text-left">
+                                <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                    <div class="text-[10px] text-[#6e6e73]">สถาปัตยกรรม</div>
+                                    <div class="text-[13px] font-semibold text-[#1d1d1f]">2-Plane Redundancy</div>
+                                </div>
+                                <div class="bg-[#f5f5f7] rounded-xl p-2.5">
+                                    <div class="text-[10px] text-[#6e6e73]">ขอบเขต</div>
+                                    <div class="text-[13px] font-semibold text-[#1d1d1f]">BMA &amp; Nationwide</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. "ทำความรู้จักกับ FBB Hub" (Apple Vivid Tall Cards)       -->
+    <!-- ========================================================= -->
+    <section id="highlights" class="bg-white py-20 sm:py-28 overflow-hidden">
+        <div class="max-w-[1260px] mx-auto px-6 sm:px-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+                <h2 class="text-[36px] sm:text-[48px] lg:text-[54px] font-bold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f]">
+                    ทำความรู้จักกับระบบทั้งหมด.
+                </h2>
+                <p class="text-[15px] text-[#6e6e73] max-w-xs sm:text-right">
+                    กดเครื่องหมาย <span class="font-semibold text-[#1d1d1f]">+</span> บนการ์ดเพื่อดูรายละเอียด หรือเลื่อนเพื่อสำรวจ
+                </p>
+            </div>
+
+            <!-- Horizontal Apple Feature Carousel -->
+            <div id="featureCarousel" class="flex gap-6 overflow-x-auto no-scrollbar pb-6 snap-x snap-mandatory scroll-smooth">
+
+                <!-- Tall Card 1 -->
+                <div onclick="openDetailModal(0)" class="feature-gallery-card snap-start flex-shrink-0 w-[300px] sm:w-[350px] h-[470px] rounded-[28px] p-7 text-white relative overflow-hidden cursor-pointer flex flex-col justify-between"
+                     style="background: linear-gradient(155deg, #0f172a 0%, #1d4ed8 55%, #06b6d4 100%);">
+                    <div class="relative z-10">
+                        <div class="text-[13px] font-semibold text-cyan-200 mb-2">ประสิทธิภาพและสุขภาพ OLT</div>
+                        <h3 class="text-[26px] font-bold leading-[1.2] tracking-[-0.02em]">มองเห็นทุกความผิดปกติของโครงข่ายในพริบตา.</h3>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between">
+                        <span class="text-[13px] text-white/80 font-medium">FBE PMS-Monitor</span>
+                        <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white text-xl font-light">+</span>
+                    </div>
+                    <div class="absolute -bottom-16 -right-12 w-60 h-60 rounded-full bg-cyan-300/25 blur-2xl"></div>
                 </div>
-                <!-- ข้อความด้านขวา -->
-                <div class="flex flex-col">
-                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
-                        Network Topology
-                    </h2>
-                    <p class="text-sm sm:text-base text-[#64748b] font-light">
-                        แผนผังโครงข่าย True FBB ระดับประเทศแบบ 2-Plane
-                    </p>
+
+                <!-- Tall Card 2 -->
+                <div onclick="openDetailModal(1)" class="feature-gallery-card snap-start flex-shrink-0 w-[300px] sm:w-[350px] h-[470px] rounded-[28px] p-7 text-white relative overflow-hidden cursor-pointer flex flex-col justify-between"
+                     style="background: linear-gradient(155deg, #881337 0%, #e11d48 52%, #fb923c 100%);">
+                    <div class="relative z-10">
+                        <div class="text-[13px] font-semibold text-amber-200 mb-2">อุปกรณ์ลูกค้าปลายทาง</div>
+                        <h3 class="text-[26px] font-bold leading-[1.2] tracking-[-0.02em]">เจาะลึกรุ่น CPE และคุณภาพ Optical รายวัน.</h3>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between">
+                        <span class="text-[13px] text-white/85 font-medium">BCPE &amp; ONU Model</span>
+                        <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white text-xl font-light">+</span>
+                    </div>
+                    <div class="absolute -bottom-16 -right-12 w-60 h-60 rounded-full bg-yellow-300/25 blur-2xl"></div>
                 </div>
-            </a>
 
-        </section>
+                <!-- Tall Card 3 -->
+                <div onclick="openDetailModal(2)" class="feature-gallery-card snap-start flex-shrink-0 w-[300px] sm:w-[350px] h-[470px] rounded-[28px] p-7 text-white relative overflow-hidden cursor-pointer flex flex-col justify-between"
+                     style="background: linear-gradient(155deg, #064e3b 0%, #059669 52%, #22d3ee 100%);">
+                    <div class="relative z-10">
+                        <div class="text-[13px] font-semibold text-emerald-200 mb-2">พลังงานและความพร้อม</div>
+                        <h3 class="text-[26px] font-bold leading-[1.2] tracking-[-0.02em]">ติดตามแบตเตอรี่และเวลาสำรองไฟแบบแม่นยำ.</h3>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between">
+                        <span class="text-[13px] text-white/85 font-medium">OLT Battery Monitor</span>
+                        <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white text-xl font-light">+</span>
+                    </div>
+                    <div class="absolute -bottom-16 -right-12 w-60 h-60 rounded-full bg-lime-300/25 blur-2xl"></div>
+                </div>
 
-    </main>
+                <!-- Tall Card 4 -->
+                <div onclick="openDetailModal(3)" class="feature-gallery-card snap-start flex-shrink-0 w-[300px] sm:w-[350px] h-[470px] rounded-[28px] p-7 text-white relative overflow-hidden cursor-pointer flex flex-col justify-between"
+                     style="background: linear-gradient(155deg, #0c4a6e 0%, #0284c7 52%, #6366f1 100%);">
+                    <div class="relative z-10">
+                        <div class="text-[13px] font-semibold text-sky-200 mb-2">พิกัดและพื้นที่ให้บริการ</div>
+                        <h3 class="text-[26px] font-bold leading-[1.2] tracking-[-0.02em]">ค้นหาตำแหน่งตู้ OLT ทั่วไทยบนแผนที่เดียว.</h3>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between">
+                        <span class="text-[13px] text-white/85 font-medium">OLT Location Map</span>
+                        <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white text-xl font-light">+</span>
+                    </div>
+                    <div class="absolute -bottom-16 -right-12 w-60 h-60 rounded-full bg-indigo-300/25 blur-2xl"></div>
+                </div>
 
+                <!-- Tall Card 5 -->
+                <div onclick="openDetailModal(4)" class="feature-gallery-card snap-start flex-shrink-0 w-[300px] sm:w-[350px] h-[470px] rounded-[28px] p-7 text-white relative overflow-hidden cursor-pointer flex flex-col justify-between"
+                     style="background: linear-gradient(155deg, #3b0764 0%, #7c3aed 52%, #ec4899 100%);">
+                    <div class="relative z-10">
+                        <div class="text-[13px] font-semibold text-fuchsia-200 mb-2">สถาปัตยกรรมโครงข่าย</div>
+                        <h3 class="text-[26px] font-bold leading-[1.2] tracking-[-0.02em]">ภาพรวม 2-Plane Topology ครบทุกเส้นทางเชื่อมโยง.</h3>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between">
+                        <span class="text-[13px] text-white/85 font-medium">Network Topology</span>
+                        <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white text-xl font-light">+</span>
+                    </div>
+                    <div class="absolute -bottom-16 -right-12 w-60 h-60 rounded-full bg-pink-300/25 blur-2xl"></div>
+                </div>
+
+            </div>
+
+            <!-- Apple Carousel Arrow Controls -->
+            <div class="flex justify-end gap-3 mt-4">
+                <button onclick="scrollCarousel(-370)" aria-label="เลื่อนซ้าย"
+                        class="w-10 h-10 rounded-full bg-[#e8e8ed] hover:bg-[#d2d2d7] text-[#1d1d1f] flex items-center justify-center transition-colors">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button onclick="scrollCarousel(370)" aria-label="เลื่อนขวา"
+                        class="w-10 h-10 rounded-full bg-[#e8e8ed] hover:bg-[#d2d2d7] text-[#1d1d1f] flex items-center justify-center transition-colors">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. APPLE MINIMAL FOOTER                                   -->
+    <!-- ========================================================= -->
+    <footer class="bg-[#f5f5f7] border-t border-[#d2d2d7]/70 text-[#6e6e73] text-[12px]">
+        <div class="max-w-[1024px] mx-auto px-6 py-10">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pb-8 border-b border-[#d2d2d7]/70">
+                <div>
+                    <h4 class="font-semibold text-[#1d1d1f] mb-3">แดชบอร์ดโครงข่ายหลัก</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://ct-fbb.github.io/FBE-Dashboard/index.html" target="_blank" rel="noopener noreferrer" class="hover:underline">FBE PMS-Monitor</a></li>
+                        <li><a href="https://ct-fbb.github.io/topology/" target="_blank" rel="noopener noreferrer" class="hover:underline">Network Topology</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#1d1d1f] mb-3">อุปกรณ์และพลังงาน</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://ct-fbb.github.io/BCPE/" target="_blank" rel="noopener noreferrer" class="hover:underline">BCPE &amp; ONU Model</a></li>
+                        <li><a href="https://ct-fbb.github.io/Battery/" target="_blank" rel="noopener noreferrer" class="hover:underline">OLT Battery Monitor</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#1d1d1f] mb-3">แผนที่และพิกัด</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://fbb-oltlocation.dtacnetwork.co.th/" target="_blank" rel="noopener noreferrer" class="hover:underline">OLT Location Map</a></li>
+                        <li><a href="#top" class="hover:underline">กลับขึ้นด้านบน ↑</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                <p>CT-FBB Network Analytics Portal — ออกแบบเพื่อความรวดเร็วและชัดเจนในทุกอุปกรณ์</p>
+                <p class="text-[#1d1d1f] font-medium">ไทย (TH)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- 8. APPLE EXPANDABLE DETAIL MODAL (กดปุ่ม + / ดูรายละเอียด)  -->
+    <!-- ========================================================= -->
+    <div id="detailModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 modal-glass" onclick="closeDetailModal(event)">
+        <div class="bg-white rounded-[28px] max-w-lg w-full overflow-hidden shadow-2xl transform transition-all" onclick="event.stopPropagation()">
+            <div id="modalBanner" class="p-7 text-white relative">
+                <button onclick="closeDetailModal()" aria-label="ปิดหน้าต่าง"
+                        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center transition-colors text-lg">
+                    ✕
+                </button>
+                <div id="modalEyebrow" class="text-[12px] font-semibold uppercase tracking-wider text-white/85 mb-1"></div>
+                <h3 id="modalTitle" class="text-[28px] font-bold tracking-[-0.02em]"></h3>
+            </div>
+            <div class="p-7">
+                <p id="modalDesc" class="text-[15px] text-[#424245] leading-relaxed mb-5"></p>
+                <div id="modalTags" class="flex flex-wrap gap-2 mb-6"></div>
+                <div class="bg-[#f5f5f7] rounded-2xl p-3.5 text-[12px] text-[#6e6e73] break-all mb-6">
+                    <span class="font-semibold text-[#1d1d1f]">URL: </span>
+                    <span id="modalUrlText"></span>
+                </div>
+                <div class="flex items-center justify-end gap-3">
+                    <button onclick="closeDetailModal()" class="px-5 py-2.5 rounded-full text-[14px] font-medium text-[#1d1d1f] bg-[#e8e8ed] hover:bg-[#d2d2d7] transition-colors">
+                        ปิด
+                    </button>
+                    <a id="modalLaunchBtn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="px-6 py-2.5 rounded-full text-[14px] font-semibold text-white bg-[#0071e3] hover:bg-[#0077ed] transition-colors">
+                        เปิดแดชบอร์ด ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dashboards = [
+            {
+                eyebrow: 'Core & OLT Monitoring',
+                title: 'FBE PMS-Monitor',
+                desc: 'ศูนย์รวมแดชบอร์ดติดตามโครงข่าย OLT ครบ 21 หน้า ได้แก่ OLT Temperature, XGS Card Mismatch, Cascade, L2/DW Distance, L1 Rehome, Uplink & PON Traffic, Optical, Inventory, EDFA, SwapOLT, Flapping, Simplex, Control Card, HiSpeedPack และ PON SFP Audit',
+                url: 'https://ct-fbb.github.io/FBE-Dashboard/index.html',
+                gradient: 'linear-gradient(135deg, #0284c7, #2563eb, #4f46e5)',
+                tags: ['21 Tabs', 'OLT Temperature', 'XGS-PON', 'Uplink & Traffic', 'PON SFP Audit']
+            },
+            {
+                eyebrow: 'Broadband CPE Analytics',
+                title: 'BCPE & ONU Model',
+                desc: 'ระบบติดตามและวิเคราะห์ข้อมูลอุปกรณ์ CPE/ONU ของลูกค้าทั้งระบบ ดูสัดส่วนรุ่นอุปกรณ์ แนวโน้มการ Swap เปลี่ยนรุ่น ค่า Optical Rx/Tx และภาพรวมลูกค้า FTTH / FTTB',
+                url: 'https://ct-fbb.github.io/BCPE/',
+                gradient: 'linear-gradient(135deg, #f43f5e, #ec4899, #f97316)',
+                tags: ['ONU Model', 'CPE Swap Trend', 'Optical Rx/Tx', 'FTTH / FTTB']
+            },
+            {
+                eyebrow: 'Power & Backup Reliability',
+                title: 'OLT Battery Monitor',
+                desc: 'แดชบอร์ดตรวจสอบสถานะแบตเตอรี่และระบบไฟฟ้า Rectifier ของตู้ OLT แสดงผลการจัดเกรดสุขภาพแบตเตอรี่ (Battery Grading) และระยะเวลาสำรองไฟ (Holding Time) แยกรายแบรนด์',
+                url: 'https://ct-fbb.github.io/Battery/',
+                gradient: 'linear-gradient(135deg, #059669, #10b981, #06b6d4)',
+                tags: ['Battery Grading', 'Holding Time', 'Rectifier', 'Huawei / ZTE / FBH']
+            },
+            {
+                eyebrow: 'Geospatial OLT Portal',
+                title: 'OLT Location Map',
+                desc: 'แผนที่พิกัดตำแหน่งตู้ OLT ทั่วประเทศไทย ครบทั้ง 77 จังหวัดและ 8 ภูมิภาค รองรับการค้นหาไซต์ ตรวจสอบพิกัด GPS พอร์ตใช้งาน และโครงสร้างอุปกรณ์หน้างาน',
+                url: 'https://fbb-oltlocation.dtacnetwork.co.th/',
+                gradient: 'linear-gradient(135deg, #0ea5e9, #3b82f6, #6366f1)',
+                tags: ['GPS Map', '77 Provinces', 'Site Search', 'Port Capacity']
+            },
+            {
+                eyebrow: 'Nationwide 2-Plane Architecture',
+                title: 'Network Topology',
+                desc: 'แผนผังโครงข่าย True FBB ระดับประเทศในรูปแบบ 2-Plane แสดงความเชื่อมโยงตั้งแต่ Core, BRAS, Switch จนถึง OLT พร้อมแยกมุมมอง BMA และภูมิภาค',
+                url: 'https://ct-fbb.github.io/topology/',
+                gradient: 'linear-gradient(135deg, #6d28d9, #a855f7, #ec4899)',
+                tags: ['2-Plane Topology', 'Nationwide', 'BMA & UPC', 'Uplink Redundancy']
+            }
+        ];
+
+        // Segmented Pill Filter
+        function filterLineup(category, btn) {
+            document.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.remove('bg-[#1d1d1f]', 'text-white');
+                p.classList.add('text-[#1d1d1f]');
+            });
+            btn.classList.add('bg-[#1d1d1f]', 'text-white');
+
+            document.querySelectorAll('.lineup-card').forEach(card => {
+                const cats = card.dataset.category.split(' ');
+                if (category === 'all' || cats.includes(category)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Carousel Scroll
+        function scrollCarousel(offset) {
+            const el = document.getElementById('featureCarousel');
+            if (el) el.scrollBy({ left: offset, behavior: 'smooth' });
+        }
+
+        // Detail Modal
+        function openDetailModal(index) {
+            const item = dashboards[index];
+            if (!item) return;
+            document.getElementById('modalBanner').style.background = item.gradient;
+            document.getElementById('modalEyebrow').textContent = item.eyebrow;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDesc').textContent = item.desc;
+            document.getElementById('modalUrlText').textContent = item.url;
+            document.getElementById('modalLaunchBtn').href = item.url;
+            document.getElementById('modalTags').innerHTML = item.tags
+                .map(t => `<span class="px-3 py-1 rounded-full bg-[#f5f5f7] text-[#1d1d1f] text-[12px] font-medium">${t}</span>`)
+                .join('');
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetailModal(e) {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDetailModal();
+        });
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
 </body>
 </html>
