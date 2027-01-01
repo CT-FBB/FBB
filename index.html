@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยินดีต้อนรับ | Main Menu</title>
+
+    <!-- นำเข้า Tailwind CSS สำหรับจัดหน้าตาและ Responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- นำเข้าฟอนต์ภาษาไทย Prompt จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ตั้งค่า Tailwind เพิ่มเติมสำหรับฟอนต์ -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f7f9fc] text-slate-900 font-sans antialiased min-h-screen flex items-center justify-center p-6 sm:p-10">
+
+    <!-- คอนเทนเนอร์หลัก จัดกึ่งกลางหน้าจอ -->
+    <main class="w-full max-w-4xl mx-auto">
+
+        <!-- 1. ส่วนหัว (Header Section) -->
+        <header class="text-center mb-10 sm:mb-14">
+            <h1 class="text-3xl sm:text-5xl font-bold text-[#0f172a] tracking-tight mb-3 sm:mb-4">
+                ยินดีต้อนรับ
+            </h1>
+            <p class="text-base sm:text-lg text-[#64748b] font-normal">
+                กรุณาเลือกแดชบอร์ดที่คุณต้องการเข้าชม
+            </p>
+        </header>
+
+        <!-- 2. ส่วนเมนูการ์ด (Menu Cards Grid) -->
+        <!-- บนมือถือแสดง 1 คอลัมน์ (grid-cols-1) บนหน้าจอตั้งแต่ md ขึ้นไปแสดง 2 คอลัมน์ (md:grid-cols-2) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+
+            <!-- ========================================================= -->
+            <!-- การ์ดที่ 1: FBE PMS-Monitor -->
+            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
+            <!-- ========================================================= -->
+            <a href="https://ct-fbb.github.io/FBE-Dashboard/index.html"
+               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
+                <!-- กล่องไอคอนด้านซ้าย -->
+                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
+                    <!-- ไอคอน Activity / Monitor -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <!-- ข้อความด้านขวา -->
+                <div class="flex flex-col">
+                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
+                        FBE PMS-Monitor
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#64748b] font-light">
+                        แดชบอร์ด OLT, อุณหภูมิ, Uplink, XGS-PON และ Traffic
+                    </p>
+                </div>
+            </a>
+
+            <!-- ========================================================= -->
+            <!-- การ์ดที่ 2: BCPE & ONU Model -->
+            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
+            <!-- ========================================================= -->
+            <a href="https://ct-fbb.github.io/BCPE/"
+               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
+                <!-- กล่องไอคอนด้านซ้าย -->
+                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
+                    <!-- ไอคอน Router / CPE -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="8" x="2" y="14" rx="2"/>
+                        <path d="M6.01 18H6"/>
+                        <path d="M10.01 18H10"/>
+                        <path d="M15 10v4"/>
+                        <path d="M17.84 7.17a4 4 0 0 0-5.66 0"/>
+                        <path d="M20.66 4.34a8 8 0 0 0-11.31 0"/>
+                    </svg>
+                </div>
+                <!-- ข้อความด้านขวา -->
+                <div class="flex flex-col">
+                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
+                        BCPE &amp; ONU Model
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#64748b] font-light">
+                        ติดตามรุ่นอุปกรณ์ CPE/ONU, Optical และสถิติ Swap
+                    </p>
+                </div>
+            </a>
+
+            <!-- ========================================================= -->
+            <!-- การ์ดที่ 3: OLT Battery Monitor -->
+            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
+            <!-- ========================================================= -->
+            <a href="https://ct-fbb.github.io/Battery/"
+               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
+                <!-- กล่องไอคอนด้านซ้าย -->
+                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
+                    <!-- ไอคอน Battery Charging -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/>
+                        <path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/>
+                        <path d="m11 7-3 5h4l-3 5"/>
+                        <line x1="22" x2="22" y1="11" y2="13"/>
+                    </svg>
+                </div>
+                <!-- ข้อความด้านขวา -->
+                <div class="flex flex-col">
+                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
+                        OLT Battery Monitor
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#64748b] font-light">
+                        ตรวจสอบสถานะแบตเตอรี่ Rectifier และ Holding Time
+                    </p>
+                </div>
+            </a>
+
+            <!-- ========================================================= -->
+            <!-- การ์ดที่ 4: OLT Location Map -->
+            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
+            <!-- ========================================================= -->
+            <a href="https://fbb-oltlocation.dtacnetwork.co.th/"
+               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
+                <!-- กล่องไอคอนด้านซ้าย -->
+                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
+                    <!-- ไอคอน Map Pin -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+                <!-- ข้อความด้านขวา -->
+                <div class="flex flex-col">
+                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
+                        OLT Location Map
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#64748b] font-light">
+                        แผนที่พิกัดตู้ OLT และข้อมูลพอร์ตทั่วประเทศ
+                    </p>
+                </div>
+            </a>
+
+            <!-- ========================================================= -->
+            <!-- การ์ดที่ 5: Network Topology (2-Plane) -->
+            <!-- แก้ไขลิงก์ปลายทางได้ที่แอตทริบิวต์ href="..." ด้านล่าง -->
+            <!-- ========================================================= -->
+            <a href="https://ct-fbb.github.io/topology/"
+               class="group flex items-center gap-5 p-6 sm:p-7 bg-white rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(15,23,42,0.06)] hover:border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300">
+                <!-- กล่องไอคอนด้านซ้าย -->
+                <div class="flex-shrink-0 w-14 h-14 bg-[#f1f5f9] rounded-xl flex items-center justify-center text-[#334155] transition-colors duration-300 group-hover:bg-slate-200/80 group-hover:text-[#0f172a]">
+                    <!-- ไอคอน Network / Topology -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="16" y="16" width="6" height="6" rx="1"/>
+                        <rect x="2" y="16" width="6" height="6" rx="1"/>
+                        <rect x="9" y="2" width="6" height="6" rx="1"/>
+                        <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
+                        <path d="M12 12V8"/>
+                    </svg>
+                </div>
+                <!-- ข้อความด้านขวา -->
+                <div class="flex flex-col">
+                    <h2 class="text-lg sm:text-xl font-semibold text-[#0f172a] mb-1 group-hover:text-slate-900">
+                        Network Topology
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#64748b] font-light">
+                        แผนผังโครงข่าย True FBB ระดับประเทศแบบ 2-Plane
+                    </p>
+                </div>
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
